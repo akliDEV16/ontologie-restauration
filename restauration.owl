@@ -1,0 +1,1158 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/restauration#"
+     xml:base="http://www.semanticweb.org/restauration"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:swrla="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+     xmlns:restauration="http://www.semanticweb.org/restauration#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/restauration">
+        <rdfs:label xml:lang="fr">Ontologie du domaine de la Restauration</rdfs:label>
+        <rdfs:comment xml:lang="fr">Ontologie OWL 2 modélisant la gestion d'un restaurant (plats, ingrédients, allergènes, régimes alimentaires, commandes, réservations et avis), liée aux données ouvertes DBpedia et Wikidata.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled -->
+
+    <owl:AnnotationProperty rdf:about="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#aPourOrigine -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#aPourOrigine">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#estOrigineDe"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#TypeDeCuisine"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#affecte -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#affecte">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#estAllergiqueA"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#compose -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#compose">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#estConstituéDe"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#concerneRestaurant -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#concerneRestaurant">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#estConcernéPar"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Avis"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Réservation"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#contient -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#contient">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#figureDans"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Menu"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Boisson"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Plat"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#contientAllergène -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#contientAllergène">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#estPrésentDans"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Ingrédient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Plat"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Allergène"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#estConstituéDe"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#contientAllergène"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#convientAuRégime -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#convientAuRégime">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#estCompatibleAvec"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#RégimeAlimentaire"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#effectueRéservation -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#effectueRéservation">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#estEffectuéePar"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Réservation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#emploie -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#emploie">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#travailleDans"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estAllergiqueA -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estAllergiqueA">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Allergène"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estCompatibleAvec -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estCompatibleAvec"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estConcernéPar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estConcernéPar"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estConstituéDe -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estConstituéDe">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Ingrédient"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estDéconseilléPour -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estDéconseilléPour">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estEffectuéePar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estEffectuéePar"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estGéréPar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estGéréPar">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#gère"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estInclusDans -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estInclusDans">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#inclut"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estOrigineDe -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estOrigineDe"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estPasséePar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estPasséePar">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#passeCommande"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estProposéPar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estProposéPar">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#propose"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estPréparéPar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estPréparéPar">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#prépare"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#ChefCuisinier"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estPrésentDans -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estPrésentDans"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estRédigéPar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estRédigéPar">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#rédigeAvis"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estServiPar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estServiPar">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#sert"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#estSuiviPar -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#estSuiviPar">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/restauration#suitRégime"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#figureDans -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#figureDans"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#gère -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#gère">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Restaurateur"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#inclut -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#inclut">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Commande"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Boisson"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Plat"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#passeCommande -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#passeCommande">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Commande"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#propose -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#propose">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Menu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#prépare -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#prépare"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#rédigeAvis -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#rédigeAvis">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Avis"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#sert -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#sert">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Serveur"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#suitRégime -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#suitRégime">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#RégimeAlimentaire"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#travailleDans -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/restauration#travailleDans">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#ChefCuisinier"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Serveur"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#adresse -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#adresse">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#calories -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#calories">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#commentaire -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#commentaire">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Avis"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#dateCommande -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#dateCommande">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Commande"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#dateRéservation -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#dateRéservation">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Réservation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#nom -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#nom">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Allergène"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Boisson"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Ingrédient"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Menu"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Personne"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Plat"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Restaurant"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#RégimeAlimentaire"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#TypeDeCuisine"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#nombrePersonnes -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#nombrePersonnes">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Réservation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#note -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#note">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Avis"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#nutriScore -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#nutriScore">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#prix -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/restauration#prix">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Boisson"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Plat"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Allergène -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Allergène"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Avis -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Avis">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#concerneRestaurant"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Boisson -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Boisson"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#ChefCuisinier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#ChefCuisinier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/restauration#Personne"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#travailleDans"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Client -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Client">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/restauration#Personne"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Commande -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Commande">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#inclut"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Boisson"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Plat"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Dessert -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Dessert">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Entrée -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Entrée">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Ingrédient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Ingrédient"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Menu -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Menu">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#contient"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Boisson"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Plat"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Personne -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Personne"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Plat -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Plat">
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Dessert"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Entrée"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#PlatPrincipal"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#estConstituéDe"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/restauration#Ingrédient"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#estPréparéPar"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/restauration#ChefCuisinier"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#aPourOrigine"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/restauration#TypeDeCuisine"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#PlatPrincipal -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#PlatPrincipal">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Restaurant -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Restaurant">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#propose"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/restauration#Menu"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Restaurateur -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Restaurateur">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/restauration#Personne"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#gère"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#RégimeAlimentaire -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#RégimeAlimentaire"/>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Réservation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Réservation">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#concerneRestaurant"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Serveur -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#Serveur">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/restauration#Personne"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/restauration#travailleDans"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#TypeDeCuisine -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/restauration#TypeDeCuisine"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Avis_01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Avis_01">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Avis"/>
+        <concerneRestaurant rdf:resource="http://www.semanticweb.org/restauration#TiziFOOD"/>
+        <commentaire>Très bon accueil et plats délicieux.</commentaire>
+        <note rdf:datatype="http://www.w3.org/2001/XMLSchema#float">4.5</note>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Chakchouka -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Chakchouka">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#PlatPrincipal"/>
+        <aPourOrigine rdf:resource="http://www.semanticweb.org/restauration#Cuisine_Algérienne"/>
+        <convientAuRégime rdf:resource="http://www.semanticweb.org/restauration#Halal"/>
+        <convientAuRégime rdf:resource="http://www.semanticweb.org/restauration#Végétarien"/>
+        <estPréparéPar rdf:resource="http://www.semanticweb.org/restauration#Chef_Karim"/>
+        <calories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</calories>
+        <nom>Chakchouka</nom>
+        <nutriScore>A</nutriScore>
+        <prix rdf:datatype="http://www.w3.org/2001/XMLSchema#float">650.0</prix>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Shakshouka"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q2474644"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Chef_Karim -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Chef_Karim">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#ChefCuisinier"/>
+        <travailleDans rdf:resource="http://www.semanticweb.org/restauration#TiziFOOD"/>
+        <nom>Karim</nom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Client_Amine -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Client_Amine">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+        <effectueRéservation rdf:resource="http://www.semanticweb.org/restauration#Réservation_01"/>
+        <estAllergiqueA rdf:resource="http://www.semanticweb.org/restauration#Lactose"/>
+        <passeCommande rdf:resource="http://www.semanticweb.org/restauration#Commande_01"/>
+        <rédigeAvis rdf:resource="http://www.semanticweb.org/restauration#Avis_01"/>
+        <suitRégime rdf:resource="http://www.semanticweb.org/restauration#Halal"/>
+        <nom>Amine</nom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Commande_01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Commande_01">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Commande"/>
+        <inclut rdf:resource="http://www.semanticweb.org/restauration#Chakchouka"/>
+        <inclut rdf:resource="http://www.semanticweb.org/restauration#Jus_d_Orange"/>
+        <dateCommande rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-28T12:30:00</dateCommande>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Cuisine_Algérienne -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Cuisine_Algérienne">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#TypeDeCuisine"/>
+        <nom>Cuisine Algérienne</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Algerian_cuisine"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q3006881"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Cuisine_Italienne -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Cuisine_Italienne">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#TypeDeCuisine"/>
+        <nom>Cuisine Italienne</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Italian_cuisine"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q192786"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Gluten -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Gluten">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Allergène"/>
+        <nom>Gluten</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Gluten"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q188251"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Halal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Halal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#RégimeAlimentaire"/>
+        <nom>Halal</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Halal"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q177823"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Jus_d_Orange -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Jus_d_Orange">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Boisson"/>
+        <nom>Jus d&apos;Orange</nom>
+        <prix rdf:datatype="http://www.w3.org/2001/XMLSchema#float">250.0</prix>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Lactose -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Lactose">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Allergène"/>
+        <nom>Lactose</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Lactose"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q127900"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Menu_du_Jour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Menu_du_Jour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Menu"/>
+        <contient rdf:resource="http://www.semanticweb.org/restauration#Chakchouka"/>
+        <contient rdf:resource="http://www.semanticweb.org/restauration#Jus_d_Orange"/>
+        <contient rdf:resource="http://www.semanticweb.org/restauration#Pizza_Margherita"/>
+        <contient rdf:resource="http://www.semanticweb.org/restauration#Salade_César"/>
+        <contient rdf:resource="http://www.semanticweb.org/restauration#Tiramisu"/>
+        <nom>Menu du Jour</nom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Mozzarella -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Mozzarella">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Ingrédient"/>
+        <contientAllergène rdf:resource="http://www.semanticweb.org/restauration#Lactose"/>
+        <nom>Mozzarella</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Mozzarella"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q14088"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Pizza_Margherita -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Pizza_Margherita">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#PlatPrincipal"/>
+        <aPourOrigine rdf:resource="http://www.semanticweb.org/restauration#Cuisine_Italienne"/>
+        <contientAllergène rdf:resource="http://www.semanticweb.org/restauration#Gluten"/>
+        <convientAuRégime rdf:resource="http://www.semanticweb.org/restauration#Halal"/>
+        <convientAuRégime rdf:resource="http://www.semanticweb.org/restauration#Végétarien"/>
+        <estConstituéDe rdf:resource="http://www.semanticweb.org/restauration#Mozzarella"/>
+        <estPréparéPar rdf:resource="http://www.semanticweb.org/restauration#Chef_Karim"/>
+        <calories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">780</calories>
+        <nom>Pizza Margherita</nom>
+        <nutriScore>C</nutriScore>
+        <prix rdf:datatype="http://www.w3.org/2001/XMLSchema#float">900.0</prix>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Pizza_Margherita"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q500724"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Restaurateur_Yacine -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Restaurateur_Yacine">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Restaurateur"/>
+        <gère rdf:resource="http://www.semanticweb.org/restauration#TiziFOOD"/>
+        <nom>Yacine</nom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Réservation_01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Réservation_01">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Réservation"/>
+        <concerneRestaurant rdf:resource="http://www.semanticweb.org/restauration#TiziFOOD"/>
+        <dateRéservation rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-29T20:00:00</dateRéservation>
+        <nombrePersonnes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</nombrePersonnes>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Salade_César -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Salade_César">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Entrée"/>
+        <aPourOrigine rdf:resource="http://www.semanticweb.org/restauration#Cuisine_Italienne"/>
+        <convientAuRégime rdf:resource="http://www.semanticweb.org/restauration#Halal"/>
+        <estPréparéPar rdf:resource="http://www.semanticweb.org/restauration#Chef_Karim"/>
+        <calories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">310</calories>
+        <nom>Salade César</nom>
+        <nutriScore>B</nutriScore>
+        <prix rdf:datatype="http://www.w3.org/2001/XMLSchema#float">400.0</prix>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Caesar_salad"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q275508"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Semoule -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Semoule">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Ingrédient"/>
+        <contientAllergène rdf:resource="http://www.semanticweb.org/restauration#Gluten"/>
+        <nom>Semoule</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Semolina"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q381350"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Serveur_Sami -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Serveur_Sami">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Serveur"/>
+        <sert rdf:resource="http://www.semanticweb.org/restauration#Client_Amine"/>
+        <travailleDans rdf:resource="http://www.semanticweb.org/restauration#TiziFOOD"/>
+        <nom>Sami</nom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Tiramisu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Tiramisu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Dessert"/>
+        <aPourOrigine rdf:resource="http://www.semanticweb.org/restauration#Cuisine_Italienne"/>
+        <contientAllergène rdf:resource="http://www.semanticweb.org/restauration#Gluten"/>
+        <contientAllergène rdf:resource="http://www.semanticweb.org/restauration#Lactose"/>
+        <convientAuRégime rdf:resource="http://www.semanticweb.org/restauration#Halal"/>
+        <convientAuRégime rdf:resource="http://www.semanticweb.org/restauration#Végétarien"/>
+        <estPréparéPar rdf:resource="http://www.semanticweb.org/restauration#Chef_Karim"/>
+        <calories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">490</calories>
+        <nom>Tiramisu</nom>
+        <nutriScore>D</nutriScore>
+        <prix rdf:datatype="http://www.w3.org/2001/XMLSchema#float">450.0</prix>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Tiramisu"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q131582"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#TiziFOOD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#TiziFOOD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#Restaurant"/>
+        <propose rdf:resource="http://www.semanticweb.org/restauration#Menu_du_Jour"/>
+        <adresse>Boulevard Stiti, Tizi Ouzou</adresse>
+        <nom>TiziFOOD</nom>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/restauration#Végétarien -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/restauration#Végétarien">
+        <rdf:type rdf:resource="http://www.semanticweb.org/restauration#RégimeAlimentaire"/>
+        <nom>Végétarien</nom>
+        <rdfs:seeAlso rdf:resource="http://dbpedia.org/resource/Vegetarianism"/>
+        <rdfs:seeAlso rdf:resource="http://www.wikidata.org/entity/Q83364"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#ChefCuisinier"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Client"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Restaurateur"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Serveur"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Dessert"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#Entrée"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/restauration#PlatPrincipal"/>
+        </owl:members>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Rules
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#c">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#a">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.semanticweb.org/restauration#p">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description>
+        <swrla:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrla:isRuleEnabled>
+        <rdfs:comment>Détecte les plats contenant un allergène pour un client allergique</rdfs:comment>
+        <rdfs:label>RegleConflitAllergene</rdfs:label>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://www.semanticweb.org/restauration#Client"/>
+                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/restauration#c"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/restauration#estAllergiqueA"/>
+                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/restauration#c"/>
+                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/restauration#a"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                        <swrl:classPredicate rdf:resource="http://www.semanticweb.org/restauration#Plat"/>
+                                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/restauration#p"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                                <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/restauration#contientAllergène"/>
+                                                <swrl:argument1 rdf:resource="http://www.semanticweb.org/restauration#p"/>
+                                                <swrl:argument2 rdf:resource="http://www.semanticweb.org/restauration#a"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/restauration#estDéconseilléPour"/>
+                        <swrl:argument1 rdf:resource="http://www.semanticweb.org/restauration#p"/>
+                        <swrl:argument2 rdf:resource="http://www.semanticweb.org/restauration#c"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+</rdf:RDF>
